@@ -1,0 +1,53 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HolaMundo.MainPage"
+             Title="Validador de contraseñas por Alexandra Galván Chávez.">
+
+    <VerticalStackLayout Padding="30" Spacing="15"> <!-- Contenedor vertical principal. -->
+
+        <Label Text="Ingresa tu contraseña:" FontAttributes="Bold"/> <!-- Etiqueta para la primera contraseña. -->
+
+        <!-- Primer campo de entrada con botón para mostrar y ocultar la contraseña. -->
+        <Grid ColumnDefinitions="*,auto">
+            <!-- Campo de texto para la primera contraseña. -->
+            <Entry x:Name="Password1" 
+                   IsPassword="{Binding IsPasswordHidden}" 
+                   TextChanged="OnPassword1Changed"
+                   Placeholder= "Escribe una contraseña." />
+
+            <!-- Botón con ícono para alternar la visibilidad de la contraseña. -->       
+            <Button x:Name="TogglePassword1"
+                    Grid.Column="1"
+                    BackgroundColor="#007AFF"
+                    Text="👁️"
+                    Clicked="OnTogglePasswordClicked"/>
+        </Grid>
+
+        <!-- Etiqueta para mostrar mensajes de error o éxito en la validación. -->
+        <Label x:Name="PasswordErrorLabel" 
+               TextColor="Red" 
+               FontSize="12" 
+               IsVisible="False" />
+
+        <!-- Etiqueta para el segundo campo de la contraseña. -->
+        <Label Text="Repite tu contraseña:" FontAttributes="Bold"/>
+
+        <!-- Segundo campo de entrada con su respectivo botón de visibilidad. -->
+        <Grid ColumnDefinitions="*,auto">
+            <Entry x:Name="Password2" 
+                   IsPassword="{Binding IsPasswordHidden}" 
+                   Placeholder="Repite la contraseña." />
+            <Button x:Name="TogglePassword2"
+                    Grid.Column="1"
+                    BackgroundColor="#007AFF"
+                    Text="👁️"
+                    Clicked="OnTogglePasswordClicked"/>
+        </Grid>
+
+        <!-- Botón principal que valida ambas contraseñas. -->
+        <Button Text="¡VALIDAR LAS CONTRASEÑAS!" 
+            BackgroundColor="#007AFF"
+            Clicked="OnValidateClicked" />
+
+    </VerticalStackLayout>
+</ContentPage>
